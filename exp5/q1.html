@@ -47,13 +47,15 @@
         <label>Email:</label><br>
         <input type="email"
                name="email"
-               ng-model="student.email"
+               ng-model="student.email" 
+                ng-pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
                required>
         <br>
-        <span ng-show="studentForm.email.$touched && studentForm.email.$invalid">
-            Enter valid email
-        </span>
-        <br><br>
+       <span ng-show="studentForm.email.$touched && studentForm.email.$invalid" style="color:red;">
+  <span ng-show="studentForm.email.$error.required">Email is required.</span>
+  <span ng-show="studentForm.email.$error.pattern || studentForm.email.$error.email">Enter a valid email (e.g., user@example.com).</span>
+</span>
+<br><br>
 
         <!-- Age -->
         <label>Age:</label><br>
